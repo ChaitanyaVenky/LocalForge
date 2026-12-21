@@ -1,92 +1,130 @@
-import { Search, ShieldCheck, Sun, Moon, Settings, Hexagon } from 'lucide-react';
-import { TOOLS } from '../data/tools';
+import { Search, Sun, Moon, Settings, Sparkles, Star, History, Compass } from 'lucide-react';
 
 interface TopBarProps {
   theme: 'dark' | 'light';
+  activeView: 'home' | 'favorites' | 'recent' | 'category' | 'tool';
+  favoritesCount: number;
   onToggleTheme: () => void;
   onOpenSearch: () => void;
   onOpenSettings: () => void;
   onGoHome: () => void;
+  onSelectFavorites: () => void;
+  onSelectRecent: () => void;
 }
 
 export function TopBar({
   theme,
+  activeView,
+  favoritesCount,
   onToggleTheme,
   onOpenSearch,
   onOpenSettings,
   onGoHome,
+  onSelectFavorites,
+  onSelectRecent,
 }: TopBarProps) {
   return (
-    <header
-      className="sticky top-0 z-20 h-16 px-4 md:px-6 flex items-center justify-between gap-3 border-b backdrop-blur-xl"
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      {/* Mobile Brand / Desktop Version Tag */}
-      <div className="flex items-center gap-2.5 shrink-0">
+    <header className="sticky top-0 z-30 w-full px-4 pt-3.5 pb-2 pointer-events-none">
+      <div className="max-w-5xl mx-auto liquid-glass rounded-full px-3 sm:px-4 h-14 flex items-center justify-between gap-2 pointer-events-auto">
+        {/* Brand */}
         <button
           onClick={onGoHome}
-          className="flex md:hidden items-center gap-2 cursor-pointer"
+          className="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:opacity-90 transition-opacity cursor-pointer shrink-0"
         >
-          <div className="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/35 flex items-center justify-center">
-            <Hexagon className="w-4 h-4 text-amber-400" />
+          <span className="w-8 h-8 rounded-full btn-prism flex items-center justify-center shrink-0">
+            <Sparkles className="w-4 h-4 text-white" />
+          </span>
+          <span className="font-display font-bold text-[15px] tracking-tight">LocalForge</span>
+        </button>
+
+        {/* Center Segmented Nav (Desktop) */}
+        <nav className="hidden md:flex items-center gap-1 p-1 rounded-full surface-chip">
+          <NavPill
+            active={activeView === 'home' || activeView === 'category'}
+            onClick={onGoHome}
+            icon={<Compass className="w-3.5 h-3.5" />}
+            label="Explore"
+          />
+          <NavPill
+            active={activeView === 'favorites'}
+            onClick={onSelectFavorites}
+            icon={<Star className="w-3.5 h-3.5" />}
+            label={favoritesCount > 0 ? `Saved (${favoritesCount})` : 'Saved'}
+          />
+          <NavPill
+            active={activeView === 'recent'}
+            onClick={onSelectRecent}
+            icon={<History className="w-3.5 h-3.5" />}
+            label="History"
+          />
+        </nav>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            onClick={onOpenSearch}
+            title="Open Command Palette (Ctrl+K)"
+            className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full surface-chip hover:border-indigo-400/50 text-xs transition-colors cursor-pointer"
+          >
+            <Search className="w-3.5 h-3.5 text-indigo-400" />
+            <span className="font-mono text-[11px]">Ctrl+K</span>
+          </button>
+
+          <div
+            title="100% offline — zero uploads, zero API keys"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-emerald-500/12 border border-emerald-400/25 text-emerald-400 font-mono text-[11px] font-medium"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="hidden sm:inline">Offline</span>
           </div>
-          <span className="font-display font-extrabold text-base tracking-tight">LocalForge</span>
-        </button>
-        <span className="hidden md:inline-flex font-mono text-xs px-2.5 py-1 rounded-lg surface-chip">
-          v2.0 · Atelier Edition
-        </span>
-      </div>
 
-      {/* Centered Command Palette Trigger (Desktop) */}
-      <button
-        onClick={onOpenSearch}
-        className="hidden sm:flex flex-1 max-w-md items-center justify-between gap-3 px-3.5 py-2 rounded-xl recessed-input text-sm text-muted hover:border-amber-400/45 transition-colors cursor-pointer"
-      >
-        <span className="flex items-center gap-2.5 truncate">
-          <Search className="w-4 h-4 text-amber-400 shrink-0" />
-          <span className="truncate">Quick locate {TOOLS.length} local tools...</span>
-        </span>
-        <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded surface-chip shrink-0">
-          Ctrl+K
-        </kbd>
-      </button>
+          <button
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'Switch to Porcelain Light' : 'Switch to Void Silk Dark'}
+            className="w-9 h-9 rounded-full surface-chip hover:border-indigo-400/50 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-4 h-4 text-amber-300" />
+            ) : (
+              <Moon className="w-4 h-4 text-indigo-600" />
+            )}
+          </button>
 
-      {/* Right Status & Controls */}
-      <div className="flex items-center gap-2 shrink-0">
-        <div
-          title="Every tool executes 100% offline on your device. Zero uploads, zero API keys."
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-teal-500/12 border border-teal-400/30 text-teal-400 font-mono text-[11px] font-medium"
-        >
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-          <span className="hidden lg:inline">100% Local · Zero Upload</span>
-          <span className="lg:hidden">100% Local</span>
+          <button
+            onClick={onOpenSettings}
+            title="Settings & Privacy"
+            className="hidden md:flex w-9 h-9 rounded-full surface-chip hover:border-indigo-400/50 items-center justify-center transition-colors cursor-pointer"
+          >
+            <Settings className="w-4 h-4 text-muted" />
+          </button>
         </div>
-
-        <button
-          onClick={onToggleTheme}
-          title={theme === 'dark' ? 'Switch to Warm Parchment Light Mode' : 'Switch to Ember Obsidian Dark Mode'}
-          className="p-2 rounded-xl border hover:border-amber-400/50 transition-colors cursor-pointer"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-amber-400" />
-          ) : (
-            <Moon className="w-4 h-4 text-amber-700" />
-          )}
-        </button>
-
-        <button
-          onClick={onOpenSettings}
-          title="Settings & Privacy"
-          className="hidden md:inline-flex p-2 rounded-xl border hover:border-amber-400/50 transition-colors cursor-pointer"
-          style={{ borderColor: 'var(--border-subtle)' }}
-        >
-          <Settings className="w-4 h-4 text-muted" />
-        </button>
       </div>
     </header>
+  );
+}
+
+function NavPill({
+  active,
+  onClick,
+  icon,
+  label,
+}: {
+  active: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  label: string;
+}) {
+  return (
+    <button
+      onClick={onClick}
+      className={`px-3.5 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+        active
+          ? 'btn-prism'
+          : 'text-muted hover:text-[var(--text-primary)]'
+      }`}
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
   );
 }

@@ -60,23 +60,23 @@ export function SettingsModal({
               onClick={() => onSetTheme('dark')}
               className={`p-3 rounded-xl border flex items-center gap-2.5 text-sm font-medium cursor-pointer ${
                 theme === 'dark'
-                  ? 'bg-amber-500/15 border-amber-400/50 text-amber-400'
+                  ? 'bg-indigo-500/15 border-indigo-400/50 text-indigo-300'
                   : 'surface-chip'
               }`}
             >
               <Moon className="w-4 h-4" />
-              Ember Obsidian
+              Void Silk Dark
             </button>
             <button
               onClick={() => onSetTheme('light')}
               className={`p-3 rounded-xl border flex items-center gap-2.5 text-sm font-medium cursor-pointer ${
                 theme === 'light'
-                  ? 'bg-amber-500/15 border-amber-500/50 text-amber-700'
+                  ? 'bg-indigo-500/15 border-indigo-500/50 text-indigo-600'
                   : 'surface-chip'
               }`}
             >
               <Sun className="w-4 h-4" />
-              Warm Parchment
+              Porcelain Light
             </button>
           </div>
         </div>

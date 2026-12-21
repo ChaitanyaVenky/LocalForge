@@ -80,7 +80,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
           className="flex items-center gap-3 px-4 py-3.5 border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <Search className="w-5 h-5 text-amber-400 shrink-0" />
+          <Search className="w-5 h-5 text-indigo-400 shrink-0" />
           <input
             ref={inputRef}
             value={query}
@@ -115,8 +115,8 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                   }}
                   className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                     active
-                      ? 'bg-amber-500/15 border border-amber-400/35'
-                      : 'border border-transparent hover:bg-amber-500/[0.05]'
+                      ? 'bg-indigo-500/15 border border-indigo-400/35'
+                      : 'border border-transparent hover:bg-indigo-500/[0.06]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -132,7 +132,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                     <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded surface-chip">
                       {cat.name}
                     </span>
-                    {active && <ArrowRight className="w-3.5 h-3.5 text-amber-400" />}
+                    {active && <ArrowRight className="w-3.5 h-3.5 text-indigo-400" />}
                   </div>
                 </button>
               );

@@ -1,4 +1,4 @@
-import { Home, LayoutGrid, PlusCircle, Star, Settings } from 'lucide-react';
+import { Compass, Search, Plus, Star, Settings } from 'lucide-react';
 
 interface MobileBottomDockProps {
   activeView: 'home' | 'favorites' | 'recent' | 'category' | 'tool';
@@ -18,72 +18,60 @@ export function MobileBottomDock({
   onOpenSettings,
 }: MobileBottomDockProps) {
   return (
-    <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-3 pt-2 pb-safe border-t backdrop-blur-2xl"
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      <div className="max-w-md mx-auto grid grid-cols-5 gap-1">
-        <DockButton
-          icon={<Home className="w-5 h-5" />}
-          label="Home"
-          active={activeView === 'home'}
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-safe pt-2 pointer-events-none">
+      <nav className="max-w-sm mx-auto liquid-glass rounded-full p-1.5 grid grid-cols-5 gap-1 pointer-events-auto">
+        <DockBtn
+          icon={<Compass className="w-5 h-5" />}
+          label="Explore"
+          active={activeView === 'home' || activeView === 'category'}
           onClick={onSelectHome}
         />
-        <DockButton
-          icon={<LayoutGrid className="w-5 h-5" />}
-          label="Locate"
-          active={activeView === 'category'}
+        <DockBtn
+          icon={<Search className="w-5 h-5" />}
+          label="Find"
+          active={false}
           onClick={onOpenSearch}
         />
-        <DockButton
-          icon={<PlusCircle className="w-5 h-5" />}
-          label="Drop"
-          highlight
-          active={false}
+        <button
           onClick={onTriggerDrop}
-        />
-        <DockButton
+          aria-label="Pick file"
+          className="btn-prism rounded-full flex items-center justify-center h-11 cursor-pointer"
+        >
+          <Plus className="w-5 h-5" />
+        </button>
+        <DockBtn
           icon={<Star className="w-5 h-5" />}
           label="Saved"
           active={activeView === 'favorites'}
           onClick={onSelectFavorites}
         />
-        <DockButton
+        <DockBtn
           icon={<Settings className="w-5 h-5" />}
-          label="Settings"
+          label="More"
           active={false}
           onClick={onOpenSettings}
         />
-      </div>
-    </nav>
+      </nav>
+    </div>
   );
 }
 
-function DockButton({
+function DockBtn({
   icon,
   label,
   active,
-  highlight,
   onClick,
 }: {
   icon: React.ReactNode;
   label: string;
   active: boolean;
-  highlight?: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       onClick={onClick}
-      className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-all cursor-pointer ${
-        active
-          ? 'btn-forge'
-          : highlight
-            ? 'text-amber-400 hover:bg-amber-500/10'
-            : 'text-muted hover:text-[var(--text-primary)]'
+      className={`flex flex-col items-center justify-center py-1.5 rounded-full text-[10px] font-medium transition-all cursor-pointer ${
+        active ? 'bg-indigo-500/20 text-indigo-400' : 'text-muted hover:text-[var(--text-primary)]'
       }`}
     >
       {icon}

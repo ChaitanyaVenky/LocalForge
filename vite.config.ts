@@ -16,8 +16,8 @@ export default defineConfig({
         name: 'LocalForge — Local Utility Suite',
         short_name: 'LocalForge',
         description: 'Privacy-first, 100% offline local utility suite for Web, Windows, and Android.',
-        theme_color: '#0C0A09',
-        background_color: '#0C0A09',
+        theme_color: '#050507',
+        background_color: '#050507',
         display: 'standalone',
         icons: [
           {
