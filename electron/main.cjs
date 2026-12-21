@@ -20,7 +20,7 @@ function createWindow() {
     height: 880,
     minWidth: 400,
     minHeight: 640,
-    backgroundColor: '#090B10',
+    backgroundColor: '#0C0A09',
     title: 'LocalForge — 100% Local Utility Suite',
     autoHideMenuBar: true,
     webPreferences: {

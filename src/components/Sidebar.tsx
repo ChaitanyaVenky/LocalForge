@@ -31,8 +31,8 @@ export function Sidebar({
 }: SidebarProps) {
   return (
     <aside
-      className={`hidden md:flex flex-col shrink-0 h-screen sticky top-0 border-r border-white/[0.07] bg-[#0B0E16]/90 dark:bg-[#0B0E16]/90 html-light:bg-white/90 backdrop-blur-xl transition-all duration-200 z-30 ${
-        collapsed ? 'w-[72px]' : 'w-[248px]'
+      className={`hidden md:flex flex-col shrink-0 h-screen sticky top-0 border-r backdrop-blur-xl transition-all duration-200 z-30 ${
+        collapsed ? 'w-[74px]' : 'w-[254px]'
       }`}
       style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-subtle)' }}
     >
@@ -45,17 +45,17 @@ export function Sidebar({
           onClick={onSelectHome}
           className="flex items-center gap-2.5 text-left group min-w-0 cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0 group-hover:border-sky-400/60 transition-colors">
-            <Hexagon className="w-5 h-5 text-sky-400" strokeWidth={2.2} />
+          <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0 group-hover:border-amber-400/70 transition-colors">
+            <Hexagon className="w-5 h-5 text-amber-400" strokeWidth={2.2} />
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <div className="font-display font-bold text-[15px] tracking-tight truncate">
+              <div className="font-display font-extrabold text-[16px] tracking-tight truncate">
                 LocalForge
               </div>
-              <div className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-400 tracking-wider uppercase">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                LOCAL_CORE: ON
+              <div className="flex items-center gap-1.5 font-mono text-[10px] text-teal-400 tracking-wider uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+                OFFLINE CORE
               </div>
             </div>
           )}
@@ -64,7 +64,7 @@ export function Sidebar({
           <button
             onClick={onToggleCollapse}
             title="Collapse sidebar"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-muted hover:text-amber-400 hover:bg-amber-500/10 transition-colors cursor-pointer"
           >
             <PanelLeftClose className="w-4 h-4" />
           </button>
@@ -76,7 +76,7 @@ export function Sidebar({
           <button
             onClick={onToggleCollapse}
             title="Expand sidebar"
-            className="p-2 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-2 rounded-lg text-muted hover:text-amber-400 hover:bg-amber-500/10 transition-colors cursor-pointer"
           >
             <PanelLeftOpen className="w-4 h-4" />
           </button>
@@ -112,8 +112,8 @@ export function Sidebar({
       {/* Categories List */}
       <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-0.5">
         {!collapsed && (
-          <div className="px-2.5 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-            Modules (12)
+          <div className="px-2.5 pb-1.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+            Studios (12)
           </div>
         )}
         {CATEGORIES.map((cat) => {
@@ -126,16 +126,16 @@ export function Sidebar({
               title={collapsed ? `${cat.name} (${count})` : undefined}
               className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-sky-500/15 text-sky-400 border border-sky-400/25'
-                  : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
+                  ? 'bg-amber-500/15 text-amber-400 border border-amber-400/35'
+                  : 'text-muted hover:text-[var(--text-primary)] hover:bg-amber-500/[0.06] border border-transparent'
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <CategoryIcon category={cat.id} className={`w-4 h-4 shrink-0 ${isActive ? 'text-sky-400' : cat.accent}`} />
+                <CategoryIcon category={cat.id} className={`w-4 h-4 shrink-0 ${isActive ? 'text-amber-400' : cat.accent}`} />
                 {!collapsed && <span className="truncate">{cat.name}</span>}
               </span>
               {!collapsed && (
-                <span className="font-mono text-[11px] text-slate-500">{count}</span>
+                <span className="font-mono text-[11px] text-muted">{count}</span>
               )}
             </button>
           );
@@ -177,8 +177,8 @@ function NavItem({
       title={collapsed ? label : undefined}
       className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-[13px] font-medium transition-all cursor-pointer ${
         active
-          ? 'bg-sky-500/15 text-sky-400 border border-sky-400/25'
-          : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.04] border border-transparent'
+          ? 'bg-amber-500/15 text-amber-400 border border-amber-400/35'
+          : 'text-muted hover:text-[var(--text-primary)] hover:bg-amber-500/[0.06] border border-transparent'
       }`}
     >
       <span className="flex items-center gap-2.5 min-w-0">
@@ -186,7 +186,7 @@ function NavItem({
         {!collapsed && <span className="truncate">{label}</span>}
       </span>
       {!collapsed && badge && (
-        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300">
+        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-400">
           {badge}
         </span>
       )}

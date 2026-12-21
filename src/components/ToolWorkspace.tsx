@@ -39,7 +39,7 @@ export function ToolWorkspace({
         <div className="space-y-1.5">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-sky-400 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-amber-400 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to {cat.name}
           </button>
@@ -48,8 +48,8 @@ export function ToolWorkspace({
               <CategoryIcon category={tool.category} className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="font-display font-bold text-xl md:text-2xl tracking-tight">{tool.name}</h1>
-              <p className="text-xs md:text-sm text-slate-400">{tool.description}</p>
+              <h1 className="font-display font-extrabold text-xl md:text-2xl tracking-tight">{tool.name}</h1>
+              <p className="text-xs md:text-sm text-muted">{tool.description}</p>
             </div>
           </div>
         </div>
@@ -59,8 +59,8 @@ export function ToolWorkspace({
             onClick={onToggleFavorite}
             className={`px-3 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 cursor-pointer transition-colors ${
               isFavorite
-                ? 'bg-amber-500/15 border-amber-400/40 text-amber-300'
-                : 'glass-card text-slate-300 hover:border-sky-400/40'
+                ? 'bg-amber-500/15 border-amber-400/45 text-amber-400'
+                : 'glass-card text-muted hover:border-amber-400/45'
             }`}
           >
             <Star className={`w-3.5 h-3.5 ${isFavorite ? 'fill-amber-400 text-amber-400' : ''}`} />
@@ -72,8 +72,8 @@ export function ToolWorkspace({
       {/* Engine Workspace */}
       <Suspense
         fallback={
-          <div className="glass-card rounded-2xl p-12 flex items-center justify-center gap-2 text-sm text-slate-400">
-            <Loader2 className="w-4 h-4 animate-spin text-sky-400" />
+          <div className="glass-card rounded-2xl p-12 flex items-center justify-center gap-2 text-sm text-muted">
+            <Loader2 className="w-4 h-4 animate-spin text-amber-400" />
             Loading local engine...
           </div>
         }
@@ -91,8 +91,8 @@ export function ToolWorkspace({
       </Suspense>
 
       {/* Bottom Privacy Bar */}
-      <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/[0.02] border border-white/[0.06] font-mono text-[11px] text-slate-400">
-        <span className="flex items-center gap-1.5 text-emerald-400">
+      <div className="flex items-center justify-between px-4 py-2.5 rounded-xl surface-chip font-mono text-[11px]">
+        <span className="flex items-center gap-1.5 text-teal-400">
           <ShieldCheck className="w-3.5 h-3.5" />
           Runs 100% locally in memory · Nothing uploaded
         </span>

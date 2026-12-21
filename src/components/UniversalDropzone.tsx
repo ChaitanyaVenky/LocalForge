@@ -117,40 +117,40 @@ export function UniversalDropzone({
 
       {!pending ? (
         <div className="flex flex-col items-center text-center">
-          <div className="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center mb-3.5 text-sky-400">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center mb-3.5 text-amber-400">
             <Upload className="w-5 h-5" />
           </div>
-          <h2 className="font-display font-semibold text-lg md:text-xl tracking-tight">
-            <span className="hidden md:inline">Drop any file or press </span>
-            <kbd className="hidden md:inline font-mono text-xs px-2 py-0.5 rounded-md bg-white/[0.06] border border-white/[0.1] text-sky-300 align-middle">
+          <h2 className="font-display font-bold text-lg md:text-2xl tracking-tight">
+            <span className="hidden md:inline">Drop any file here or press </span>
+            <kbd className="hidden md:inline font-mono text-xs px-2 py-0.5 rounded-md surface-chip text-amber-400 align-middle">
               Ctrl+V
             </kbd>
             <span className="md:hidden">Tap to pick a file or scan QR — 100% offline</span>
           </h2>
-          <p className="text-xs md:text-sm text-slate-400 mt-1.5 max-w-lg">
-            Auto-detects Image, PDF, CSV, JSON, ZIP, Audio, Video & SVG — processed strictly in local memory.
+          <p className="text-xs md:text-sm text-muted mt-1.5 max-w-lg">
+            Smart Auto-Router detects Image, PDF, CSV, JSON, ZIP, Audio, Video &amp; SVG and opens the right local studio immediately.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <button
               onClick={() => inputRef.current?.click()}
-              className="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition-all cursor-pointer"
+              className="btn-forge px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               Pick File
             </button>
             <button
               onClick={onOpenQrScanner}
-              className="px-4 py-2.5 rounded-xl glass-card hover:border-sky-400/40 text-sm font-medium flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl glass-card hover:border-amber-400/50 text-sm font-medium flex items-center gap-2 cursor-pointer"
             >
-              <QrCode className="w-4 h-4 text-sky-400" />
+              <QrCode className="w-4 h-4 text-teal-400" />
               Camera QR
             </button>
             <button
               onClick={handlePasteClick}
-              className="px-4 py-2.5 rounded-xl glass-card hover:border-sky-400/40 text-sm font-medium flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl glass-card hover:border-amber-400/50 text-sm font-medium flex items-center gap-2 cursor-pointer"
             >
-              <Clipboard className="w-4 h-4 text-indigo-400" />
+              <Clipboard className="w-4 h-4 text-rose-400" />
               Paste
             </button>
           </div>
@@ -159,21 +159,21 @@ export function UniversalDropzone({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <Sparkles className="w-5 h-5 text-sky-400 shrink-0" />
+              <Sparkles className="w-5 h-5 text-amber-400 shrink-0" />
               <div className="min-w-0">
                 <div className="text-sm font-semibold truncate">
                   {pending.files.length > 0
                     ? `${pending.files.length} file${pending.files.length > 1 ? 's' : ''} ready: ${pending.files[0].name}`
                     : `Clipboard text detected (${pending.text?.length ?? 0} chars)`}
                 </div>
-                <div className="font-mono text-[11px] text-emerald-400 uppercase">
+                <div className="font-mono text-[11px] text-teal-400 uppercase">
                   Detected: {pending.detectedType} · Choose a local tool
                 </div>
               </div>
             </div>
             <button
               onClick={() => setPending(null)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-white/5 cursor-pointer"
+              className="p-1.5 rounded-lg text-muted hover:text-[var(--text-primary)] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -187,7 +187,7 @@ export function UniversalDropzone({
                   onOpenToolWithPayload(tool, pending);
                   setPending(null);
                 }}
-                className="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span>{tool.name}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

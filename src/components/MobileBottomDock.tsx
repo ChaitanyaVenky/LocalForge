@@ -34,7 +34,7 @@ export function MobileBottomDock({
         />
         <DockButton
           icon={<LayoutGrid className="w-5 h-5" />}
-          label="Tools"
+          label="Locate"
           active={activeView === 'category'}
           onClick={onOpenSearch}
         />
@@ -80,10 +80,10 @@ function DockButton({
       onClick={onClick}
       className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-all cursor-pointer ${
         active
-          ? 'bg-sky-400 text-slate-950 font-semibold shadow-lg shadow-sky-500/20'
+          ? 'btn-forge'
           : highlight
-            ? 'text-sky-400 hover:bg-sky-500/10'
-            : 'text-slate-400 hover:text-slate-200'
+            ? 'text-amber-400 hover:bg-amber-500/10'
+            : 'text-muted hover:text-[var(--text-primary)]'
       }`}
     >
       {icon}

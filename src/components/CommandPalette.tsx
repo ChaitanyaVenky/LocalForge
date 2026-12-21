@@ -65,7 +65,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-black/65 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4 bg-black/70 backdrop-blur-md"
       onClick={onClose}
     >
       <div
@@ -80,17 +80,17 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
           className="flex items-center gap-3 px-4 py-3.5 border-b"
           style={{ borderColor: 'var(--border-subtle)' }}
         >
-          <Search className="w-5 h-5 text-sky-400 shrink-0" />
+          <Search className="w-5 h-5 text-amber-400 shrink-0" />
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search tools (e.g., merge pdf, compress, json, aes, qr)..."
-            className="flex-1 bg-transparent text-sm outline-none placeholder:text-slate-500"
+            placeholder="Locate any tool (e.g., merge pdf, compress, json, aes, qr)..."
+            className="flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--text-muted)]"
           />
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-200 cursor-pointer"
+            className="p-1 rounded-lg text-muted hover:text-[var(--text-primary)] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -98,7 +98,7 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
 
         <div className="max-h-[60vh] overflow-y-auto p-2 space-y-1">
           {results.length === 0 ? (
-            <div className="py-10 text-center text-sm text-slate-400">
+            <div className="py-10 text-center text-sm text-muted">
               No local tools matched &ldquo;{query}&rdquo;.
             </div>
           ) : (
@@ -114,7 +114,9 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                     onClose();
                   }}
                   className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
-                    active ? 'bg-sky-500/15 border border-sky-400/30' : 'border border-transparent hover:bg-white/[0.03]'
+                    active
+                      ? 'bg-amber-500/15 border border-amber-400/35'
+                      : 'border border-transparent hover:bg-amber-500/[0.05]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -122,15 +124,15 @@ export function CommandPalette({ open, onClose, onSelectTool }: CommandPalettePr
                       <CategoryIcon category={tool.category} className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium truncate">{tool.name}</div>
-                      <div className="text-xs text-slate-400 truncate">{tool.description}</div>
+                      <div className="text-sm font-semibold truncate">{tool.name}</div>
+                      <div className="text-xs text-muted truncate">{tool.description}</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-white/[0.05] text-slate-400">
+                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded surface-chip">
                       {cat.name}
                     </span>
-                    {active && <ArrowRight className="w-3.5 h-3.5 text-sky-400" />}
+                    {active && <ArrowRight className="w-3.5 h-3.5 text-amber-400" />}
                   </div>
                 </button>
               );

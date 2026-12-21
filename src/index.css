@@ -2,35 +2,55 @@
 
 @layer base {
   :root {
-    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-display: 'Syne', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 
-    --bg-canvas: #090b10;
-    --bg-surface: rgba(17, 22, 34, 0.78);
-    --bg-surface-solid: #111622;
-    --bg-recessed: #0b0e16;
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(56, 189, 248, 0.35);
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --accent-cyan: #38bdf8;
-    --accent-indigo: #818cf8;
-    --accent-emerald: #34d399;
+    /* Ember Obsidian (Dark) */
+    --bg-canvas: #0c0a09;
+    --bg-surface: rgba(24, 20, 18, 0.84);
+    --bg-surface-solid: #171412;
+    --bg-recessed: #120f0d;
+    --bg-chip: rgba(255, 247, 237, 0.045);
+    --border-subtle: rgba(251, 191, 36, 0.11);
+    --border-strong: rgba(245, 158, 11, 0.48);
+    --text-primary: #faf7f2;
+    --text-secondary: #a8a29e;
+    --text-muted: #78716c;
+    --accent-primary: #f59e0b;
+    --accent-primary-hover: #fbbf24;
+    --accent-primary-ink: #1c1206;
+    --accent-secondary: #2dd4bf;
+    --accent-coral: #fb7185;
+    --grid-dot: rgba(251, 191, 36, 0.07);
+
+    color-scheme: dark;
+    accent-color: var(--accent-primary);
+    scrollbar-color: rgba(245, 158, 11, 0.35) transparent;
   }
 
   html.light {
-    --bg-canvas: #f4f7fc;
-    --bg-surface: rgba(255, 255, 255, 0.88);
+    /* Warm Parchment / Ivory Studio (Light) */
+    --bg-canvas: #faf6f0;
+    --bg-surface: rgba(255, 255, 255, 0.9);
     --bg-surface-solid: #ffffff;
-    --bg-recessed: #edf2f9;
-    --border-subtle: rgba(15, 23, 42, 0.09);
-    --border-strong: rgba(2, 132, 199, 0.45);
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --accent-cyan: #0284c7;
-    --accent-indigo: #4f46e5;
-    --accent-emerald: #059669;
+    --bg-recessed: #f3ece1;
+    --bg-chip: rgba(120, 82, 36, 0.06);
+    --border-subtle: rgba(120, 82, 36, 0.14);
+    --border-strong: rgba(217, 119, 6, 0.55);
+    --text-primary: #1c1917;
+    --text-secondary: #57534e;
+    --text-muted: #78716c;
+    --accent-primary: #d97706;
+    --accent-primary-hover: #b45309;
+    --accent-primary-ink: #fffbeb;
+    --accent-secondary: #0f766e;
+    --accent-coral: #e11d48;
+    --grid-dot: rgba(180, 83, 9, 0.08);
+
+    color-scheme: light;
+    accent-color: var(--accent-primary);
+    scrollbar-color: rgba(180, 83, 9, 0.35) transparent;
   }
 
   body {
@@ -52,27 +72,65 @@
 .obsidian-bg {
   background-color: var(--bg-canvas);
   background-image:
-    radial-gradient(ellipse 65% 40% at 15% 0%, rgba(56, 189, 248, 0.09), transparent 60%),
-    radial-gradient(ellipse 50% 35% at 85% 15%, rgba(129, 140, 248, 0.08), transparent 60%);
+    radial-gradient(ellipse 60% 42% at 12% -5%, rgba(245, 158, 11, 0.13), transparent 62%),
+    radial-gradient(ellipse 52% 38% at 88% 8%, rgba(45, 212, 191, 0.09), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 50% 100%, rgba(251, 113, 133, 0.06), transparent 65%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
 }
 
 html.light .obsidian-bg {
   background-image:
-    radial-gradient(ellipse 65% 40% at 15% 0%, rgba(2, 132, 199, 0.08), transparent 60%),
-    radial-gradient(ellipse 50% 35% at 85% 15%, rgba(79, 70, 229, 0.06), transparent 60%);
+    radial-gradient(ellipse 60% 42% at 12% -5%, rgba(217, 119, 6, 0.11), transparent 60%),
+    radial-gradient(ellipse 52% 38% at 88% 8%, rgba(15, 118, 110, 0.08), transparent 60%),
+    radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
 }
 
 .glass-card {
   background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .glass-card-interactive:hover {
   border-color: var(--border-strong);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.22);
+  transform: translateY(-2px);
+}
+
+html.light .glass-card-interactive:hover {
+  box-shadow: 0 12px 28px -12px rgba(180, 83, 9, 0.2);
+}
+
+.surface-chip {
+  background: var(--bg-chip);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.btn-forge {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #1c1206;
+  font-weight: 700;
+  box-shadow: 0 8px 22px -6px rgba(245, 158, 11, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-forge:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -6px rgba(245, 158, 11, 0.55);
+}
+
+html.light .btn-forge {
+  color: #fffbeb;
 }
 
 .recessed-input {
@@ -83,41 +141,34 @@ html.light .obsidian-bg {
 
 .recessed-input:focus {
   outline: none;
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
 }
 
 .dropzone-glow {
-  background: linear-gradient(180deg, rgba(17, 22, 34, 0.72) 0%, rgba(11, 14, 22, 0.85) 100%);
-  border: 1.5px dashed rgba(56, 189, 248, 0.45);
-  box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.05);
+  background: linear-gradient(155deg, rgba(28, 23, 19, 0.88) 0%, rgba(16, 13, 11, 0.92) 100%);
+  border: 1.5px dashed rgba(245, 158, 11, 0.45);
+  box-shadow: inset 0 0 48px rgba(245, 158, 11, 0.06);
 }
 
 html.light .dropzone-glow {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.92) 100%);
-  border: 1.5px dashed rgba(2, 132, 199, 0.45);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(250, 243, 232, 0.96) 100%);
+  border: 1.5px dashed rgba(217, 119, 6, 0.48);
+  box-shadow: inset 0 0 36px rgba(217, 119, 6, 0.05);
 }
 
 .dropzone-glow:hover,
 .dropzone-glow.drag-active {
-  border-color: #38bdf8;
-  box-shadow: 0 0 30px rgba(56, 189, 248, 0.16), inset 0 0 40px rgba(56, 189, 248, 0.08);
+  border-color: #f59e0b;
+  box-shadow: 0 0 34px rgba(245, 158, 11, 0.2), inset 0 0 48px rgba(245, 158, 11, 0.09);
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.24);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.45);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Safe area for Android bottom dock */
