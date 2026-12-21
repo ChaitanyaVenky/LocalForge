@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Lock, Unlock, RefreshCw, Copy, Check, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Lock, Unlock, RefreshCw, Copy, Check, Upload, EyeOff, KeyRound } from 'lucide-react';
 
 interface SecurityEngineProps {
   mode: string;
@@ -18,11 +18,64 @@ async function deriveKey(password: string, salt: Uint8Array) {
   );
 }
 
+function base32ToBytes(input: string): Uint8Array {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const clean = input.toUpperCase().replace(/[^A-Z2-7]/g, '');
+  let bits = 0;
+  let value = 0;
+  const out: number[] = [];
+  for (const ch of clean) {
+    const idx = alphabet.indexOf(ch);
+    if (idx === -1) continue;
+    value = (value << 5) | idx;
+    bits += 5;
+    if (bits >= 8) {
+      out.push((value >>> (bits - 8)) & 255);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(out);
+}
+
+async function computeTotp(secretBase32: string): Promise<string> {
+  const keyBytes = base32ToBytes(secretBase32);
+  if (keyBytes.length === 0) return '------';
+  const counter = Math.floor(Date.now() / 1000 / 30);
+  const msg = new ArrayBuffer(8);
+  const view = new DataView(msg);
+  view.setUint32(0, Math.floor(counter / 0x100000000), false);
+  view.setUint32(4, counter >>> 0, false);
+  const key = await crypto.subtle.importKey('raw', keyBytes as BufferSource, { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+  const hmac = new Uint8Array(await crypto.subtle.sign('HMAC', key, msg));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const code =
+    (((hmac[offset] & 0x7f) << 24) |
+      ((hmac[offset + 1] & 0xff) << 16) |
+      ((hmac[offset + 2] & 0xff) << 8) |
+      (hmac[offset + 3] & 0xff)) %
+    1_000_000;
+  return String(code).padStart(6, '0');
+}
+
 export function SecurityEngine({ mode }: SecurityEngineProps) {
   const [file, setFile] = useState<File | null>(null);
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
+
+  // Text AES-256 state
+  const [plainText, setPlainText] = useState('Top secret note — encrypted 100% offline with AES-256-GCM.');
+  const [cipherText, setCipherText] = useState('');
+
+  // PII / Secret Redactor state
+  const [redactInput, setRedactInput] = useState(
+    'User alice@example.com (phone +1-415-555-0199) logged in from 192.168.1.42 with token sk_live_1234567890abcdef123456.',
+  );
+
+  // TOTP state
+  const [totpSecret, setTotpSecret] = useState('JBSWY3DPEHPK3PXP');
+  const [totpCode, setTotpCode] = useState('------');
+  const [totpRem, setTotpRem] = useState(30);
 
   // Hash state
   const [hashInput, setHashInput] = useState('LocalForge — Zero Upload Privacy');
@@ -33,6 +86,28 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
   const [pw, setPw] = useState('');
   const [copied, setCopied] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (mode !== 'totp-generator') return;
+    let active = true;
+    const tick = async () => {
+      try {
+        const c = await computeTotp(totpSecret);
+        if (active) {
+          setTotpCode(c);
+          setTotpRem(30 - (Math.floor(Date.now() / 1000) % 30));
+        }
+      } catch {
+        if (active) setTotpCode('------');
+      }
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => {
+      active = false;
+      clearInterval(id);
+    };
+  }, [mode, totpSecret]);
 
   const encryptFile = async () => {
     if (!file || !password) return;
@@ -83,6 +158,48 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
     }
   };
 
+  const encryptText = async () => {
+    if (!plainText || !password) return;
+    setBusy(true);
+    setStatus('');
+    try {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveKey(password, salt);
+      const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(plainText)));
+      const out = new Uint8Array(salt.length + iv.length + cipher.length);
+      out.set(salt, 0);
+      out.set(iv, 16);
+      out.set(cipher, 28);
+      setCipherText(btoa(String.fromCharCode(...out)));
+      setStatus('Encrypted text locally with AES-256-GCM.');
+    } catch (e) {
+      setStatus(`Error: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const decryptText = async () => {
+    if (!cipherText || !password) return;
+    setBusy(true);
+    setStatus('');
+    try {
+      const raw = Uint8Array.from(atob(cipherText.trim()), (c) => c.charCodeAt(0));
+      const salt = raw.slice(0, 16);
+      const iv = raw.slice(16, 28);
+      const cipher = raw.slice(28);
+      const key = await deriveKey(password, salt);
+      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+      setPlainText(new TextDecoder().decode(plain));
+      setStatus('Decrypted text locally.');
+    } catch {
+      setStatus('Decryption failed — wrong passphrase or invalid Base64 payload.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const computeHashes = async (data: BufferSource) => {
     const out: Record<string, string> = {};
     for (const algo of ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512']) {
@@ -98,6 +215,146 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
     crypto.getRandomValues(bytes);
     setPw([...bytes].map((b) => alphabet[b % alphabet.length]).join(''));
   };
+
+  if (mode === 'encrypt-text') {
+    return (
+      <div className="glass-card rounded-2xl p-6 space-y-4">
+        <input
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Shared passphrase (never leaves your device)"
+          className="w-full px-4 py-3 rounded-xl recessed-input text-sm"
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs text-muted font-mono uppercase">Plaintext</label>
+            <textarea
+              value={plainText}
+              onChange={(e) => setPlainText(e.target.value)}
+              rows={7}
+              className="w-full p-3.5 rounded-xl recessed-input text-sm"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs text-muted font-mono uppercase">AES-256-GCM Ciphertext (Base64)</label>
+            <textarea
+              value={cipherText}
+              onChange={(e) => setCipherText(e.target.value)}
+              rows={7}
+              placeholder="Encrypted output appears here..."
+              className="w-full p-3.5 rounded-xl recessed-input font-mono text-xs"
+            />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <button
+            onClick={encryptText}
+            disabled={busy || !password || !plainText}
+            className="btn-prism px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          >
+            <Lock className="w-4 h-4" /> Encrypt Text
+          </button>
+          <button
+            onClick={decryptText}
+            disabled={busy || !password || !cipherText}
+            className="px-5 py-2.5 rounded-xl glass-card text-sm font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+          >
+            <Unlock className="w-4 h-4 text-emerald-400" /> Decrypt Text
+          </button>
+        </div>
+        {status && <div className="font-mono text-xs text-emerald-400">{status}</div>}
+      </div>
+    );
+  }
+
+  if (mode === 'text-redactor') {
+    const redacted = redactInput
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[REDACTED_EMAIL]')
+      .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[REDACTED_IP]')
+      .replace(/\b(?:sk|pk|ghp|gho|AIza)[A-Za-z0-9_-]{12,}\b/g, '[REDACTED_KEY]')
+      .replace(/eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[REDACTED_JWT]')
+      .replace(/\b(?:\+?\d{1,3}[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?){2}\d{4}\b/g, '[REDACTED_PHONE]')
+      .replace(/\b(?:\d[ -]*?){13,16}\b/g, '[REDACTED_CARD]');
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs text-muted font-mono uppercase">Original Logs / Text</label>
+            <textarea
+              value={redactInput}
+              onChange={(e) => setRedactInput(e.target.value)}
+              rows={9}
+              className="w-full p-4 rounded-2xl recessed-input font-mono text-xs"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label className="text-xs text-emerald-400 font-mono uppercase flex items-center gap-1.5">
+              <EyeOff className="w-3.5 h-3.5" /> Sanitized Output
+            </label>
+            <textarea
+              readOnly
+              value={redacted}
+              rows={9}
+              className="w-full p-4 rounded-2xl recessed-input font-mono text-xs text-emerald-300"
+            />
+          </div>
+        </div>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(redacted);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1400);
+          }}
+          className="btn-prism px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer"
+        >
+          {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+          {copied ? 'Copied Redacted Text' : 'Copy Redacted Output'}
+        </button>
+      </div>
+    );
+  }
+
+  if (mode === 'totp-generator') {
+    return (
+      <div className="glass-card rounded-2xl p-6 space-y-5 max-w-xl">
+        <div className="space-y-1.5">
+          <label className="text-xs text-muted font-mono uppercase">Base32 2FA Secret Key</label>
+          <input
+            value={totpSecret}
+            onChange={(e) => setTotpSecret(e.target.value)}
+            placeholder="e.g. JBSWY3DPEHPK3PXP"
+            className="w-full px-4 py-3 rounded-xl recessed-input font-mono text-sm uppercase"
+          />
+        </div>
+        <div className="p-6 rounded-2xl recessed-input flex items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-mono text-muted uppercase flex items-center gap-1.5">
+              <KeyRound className="w-3.5 h-3.5 text-indigo-400" /> Live 6-Digit TOTP
+            </div>
+            <div className="font-mono text-4xl font-bold tracking-[0.22em] text-emerald-400 mt-1">
+              {totpCode.slice(0, 3)} {totpCode.slice(3)}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="font-mono text-2xl font-bold text-indigo-400">{totpRem}s</div>
+            <div className="text-[11px] text-muted">refreshes</div>
+          </div>
+        </div>
+        <button
+          onClick={() => {
+            navigator.clipboard.writeText(totpCode);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 1400);
+          }}
+          className="btn-prism px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer"
+        >
+          {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+          {copied ? 'Copied Code' : 'Copy 6-Digit Code'}
+        </button>
+      </div>
+    );
+  }
 
   if (mode === 'encrypt-file') {
     return (
@@ -125,9 +382,9 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
           <button
             onClick={decryptFile}
             disabled={busy || !file || !password}
-            className="px-5 py-2.5 rounded-xl glass-card hover:border-sky-400/40 text-sm font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl glass-card hover:border-indigo-400/40 text-sm font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            <Unlock className="w-4 h-4 text-sky-400" /> Decrypt (.lfenc)
+            <Unlock className="w-4 h-4 text-indigo-400" /> Decrypt (.lfenc)
           </button>
         </div>
         {status && <div className="font-mono text-xs text-emerald-300">{status}</div>}
@@ -139,12 +396,12 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
     return (
       <div className="glass-card rounded-2xl p-6 space-y-4">
         <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-400">Password Length</span>
-          <span className="font-mono text-sky-400">{pwLen} chars (~{Math.round(pwLen * 6.1)} bits entropy)</span>
+          <span className="text-muted">Password Length</span>
+          <span className="font-mono text-indigo-400">{pwLen} chars (~{Math.round(pwLen * 6.1)} bits entropy)</span>
         </div>
-        <input type="range" min={8} max={64} value={pwLen} onChange={(e) => setPwLen(Number(e.target.value))} className="w-full accent-sky-400" />
+        <input type="range" min={8} max={64} value={pwLen} onChange={(e) => setPwLen(Number(e.target.value))} className="w-full" />
         <div className="flex gap-2">
-          <button onClick={genPassword} className="px-4 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs flex items-center gap-2 cursor-pointer">
+          <button onClick={genPassword} className="btn-prism px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 cursor-pointer">
             <RefreshCw className="w-4 h-4" /> Generate CSPRNG Password
           </button>
           {pw && (
@@ -178,7 +435,7 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
       <div className="flex gap-2">
         <button
           onClick={() => computeHashes(new TextEncoder().encode(hashInput))}
-          className="px-4 py-2 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs cursor-pointer"
+          className="btn-prism px-4 py-2 rounded-xl text-xs cursor-pointer"
         >
           Compute SHA Hashes (Text)
         </button>
@@ -198,8 +455,8 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
         <div className="space-y-2">
           {Object.entries(hashes).map(([algo, val]) => (
             <div key={algo} className="glass-card rounded-xl p-3.5 font-mono text-xs">
-              <div className="text-sky-400 font-semibold">{algo}</div>
-              <div className="break-all text-slate-300 mt-1">{val}</div>
+              <div className="text-indigo-400 font-semibold">{algo}</div>
+              <div className="break-all text-muted mt-1">{val}</div>
             </div>
           ))}
         </div>

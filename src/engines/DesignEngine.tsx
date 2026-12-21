@@ -37,6 +37,9 @@ export function DesignEngine({ mode }: DesignEngineProps) {
   const [rootPx, setRootPx] = useState(16);
   const [minFont, setMinFont] = useState(16);
   const [maxFont, setMaxFont] = useState(36);
+  const [ogTitle, setOgTitle] = useState('LocalForge — Everything Local.');
+  const [ogSub, setOgSub] = useState('83+ offline privacy-first tools for Web, Windows & Android.');
+  const [ogBadge, setOgBadge] = useState('100% OFFLINE · ZERO CLOUD');
   const [svgCode, setSvgCode] = useState(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">\n  <rect width="120" height="120" rx="24" fill="#111622"/>\n  <circle cx="60" cy="60" r="34" stroke="#38bdf8" stroke-width="6" fill="none"/>\n  <circle cx="60" cy="60" r="10" fill="#34d399"/>\n</svg>',
   );
@@ -180,6 +183,58 @@ export function DesignEngine({ mode }: DesignEngineProps) {
           </div>
           <pre className="p-3 rounded-xl recessed-input font-mono text-xs text-emerald-300 overflow-x-auto">{clampCss}</pre>
         </div>
+      </div>
+    );
+  }
+
+  if (mode === 'og-maker') {
+    const downloadOg = () => {
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 630;
+      const ctx = c.getContext('2d')!;
+      const g = ctx.createLinearGradient(0, 0, 1200, 630);
+      g.addColorStop(0, '#07070c');
+      g.addColorStop(0.55, gradA);
+      g.addColorStop(1, gradB);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = 'rgba(5,5,10,0.72)';
+      ctx.fillRect(56, 56, 1088, 518);
+      ctx.fillStyle = '#10d9a0';
+      ctx.font = '600 22px monospace';
+      ctx.fillText(ogBadge, 110, 155);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 64px sans-serif';
+      ctx.fillText(ogTitle.slice(0, 34), 110, 275);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 30px sans-serif';
+      ctx.fillText(ogSub.slice(0, 64), 110, 355);
+      const a = document.createElement('a');
+      a.href = c.toDataURL('image/png');
+      a.download = 'localforge-og-1200x630.png';
+      a.click();
+    };
+    return (
+      <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input value={ogBadge} onChange={(e) => setOgBadge(e.target.value)} placeholder="Badge" className="px-3.5 py-2.5 rounded-xl recessed-input font-mono text-xs" />
+          <input value={ogTitle} onChange={(e) => setOgTitle(e.target.value)} placeholder="Title" className="px-3.5 py-2.5 rounded-xl recessed-input text-sm" />
+          <input value={ogSub} onChange={(e) => setOgSub(e.target.value)} placeholder="Subtitle" className="px-3.5 py-2.5 rounded-xl recessed-input text-sm" />
+        </div>
+        <div
+          className="rounded-2xl p-8 md:p-12 border border-white/10"
+          style={{ background: `linear-gradient(135deg, #07070c 0%, ${gradA} 55%, ${gradB} 100%)` }}
+        >
+          <div className="rounded-2xl bg-black/65 backdrop-blur-md p-8 space-y-3 border border-white/10">
+            <div className="font-mono text-xs text-emerald-400 tracking-wider">{ogBadge}</div>
+            <div className="font-display font-extrabold text-2xl md:text-4xl text-white">{ogTitle}</div>
+            <div className="text-sm md:text-base text-slate-300">{ogSub}</div>
+          </div>
+        </div>
+        <button onClick={downloadOg} className="btn-prism px-5 py-2.5 rounded-xl text-xs cursor-pointer">
+          Export 1200×630 OG PNG
+        </button>
       </div>
     );
   }

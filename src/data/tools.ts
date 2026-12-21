@@ -269,6 +269,17 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Convert plain text or notes into a cleanly paginated PDF.',
     keywords: ['text', 'notes', 'pdf', 'create'],
   },
+  {
+    id: 'pdf-sign',
+    name: 'Sign PDF (Draw Signature)',
+    category: 'pdf',
+    engine: 'pdf',
+    mode: 'pdf-sign',
+    description: 'Draw your handwritten signature locally and stamp it onto any PDF.',
+    keywords: ['sign', 'signature', 'pdf', 'handwritten', 'stamp'],
+    featured: true,
+    acceptsFiles: ['application/pdf'],
+  },
 
   // ==================== 3. DATA ====================
   {
@@ -641,6 +652,33 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Expression evaluator with trig/log/powers plus 16:9 / 4:3 aspect ratio scaler.',
     keywords: ['calculator', 'math', 'scientific', 'aspect ratio'],
   },
+  {
+    id: 'barcode-generator',
+    name: 'Barcode Generator (SVG)',
+    category: 'utilities',
+    engine: 'utility',
+    mode: 'barcode',
+    description: 'Generate crisp scannable Code 39 vector barcodes offline.',
+    keywords: ['barcode', 'code39', 'sku', 'label', 'svg'],
+  },
+  {
+    id: 'pomodoro-timer',
+    name: 'Pomodoro Focus Timer',
+    category: 'utilities',
+    engine: 'utility',
+    mode: 'timer',
+    description: 'Distraction-free offline 25/5/15-minute focus timer.',
+    keywords: ['pomodoro', 'timer', 'focus', 'clock', 'countdown'],
+  },
+  {
+    id: 'date-age-calc',
+    name: 'Date Diff & Age Calculator',
+    category: 'utilities',
+    engine: 'utility',
+    mode: 'date-calc',
+    description: 'Compute exact days, weeks, and age between any two dates locally.',
+    keywords: ['date', 'age', 'days', 'calendar', 'difference'],
+  },
 
   // ==================== 9. BUSINESS ====================
   {
@@ -684,6 +722,16 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Build campaign tracking links or strip utm_/fbclid/gclid from shared URLs.',
     keywords: ['utm', 'marketing', 'campaign', 'clean', 'link'],
   },
+  {
+    id: 'og-image-maker',
+    name: 'Open Graph & Social Card Maker',
+    category: 'social',
+    engine: 'design',
+    mode: 'og-maker',
+    description: 'Design crisp 1200×630 Open Graph / YouTube / X preview cards as PNG.',
+    keywords: ['og', 'open graph', 'social', 'card', 'thumbnail', 'twitter'],
+    featured: true,
+  },
 
   // ==================== 11. SECURITY ====================
   {
@@ -715,6 +763,34 @@ export const TOOLS: ToolDefinition[] = [
     description: 'Generate high-entropy passwords & passphrases via Web Crypto CSPRNG.',
     keywords: ['password', 'passphrase', 'entropy', 'random', 'security'],
   },
+  {
+    id: 'encrypt-text',
+    name: 'Encrypt / Decrypt Text (AES-256)',
+    category: 'security',
+    engine: 'security',
+    mode: 'encrypt-text',
+    description: 'Encrypt private notes into Base64 AES-256-GCM ciphertext locally.',
+    keywords: ['encrypt', 'decrypt', 'text', 'aes', 'secret', 'note'],
+  },
+  {
+    id: 'text-redactor',
+    name: 'PII & Secret Log Redactor',
+    category: 'security',
+    engine: 'security',
+    mode: 'text-redactor',
+    description: 'Auto-mask emails, IPs, JWTs, API keys, phones & cards before sharing logs.',
+    keywords: ['redact', 'pii', 'privacy', 'mask', 'secret', 'logs'],
+    featured: true,
+  },
+  {
+    id: 'totp-generator',
+    name: '2FA / TOTP Code Generator',
+    category: 'security',
+    engine: 'security',
+    mode: 'totp-generator',
+    description: 'Compute live 6-digit RFC 6238 authenticator codes offline via Web Crypto.',
+    keywords: ['totp', '2fa', 'otp', 'authenticator', 'mfa'],
+  },
 
   // ==================== 12. MEDIA ====================
   {
@@ -738,6 +814,25 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['video', 'frame', 'screenshot', 'mp4', 'webm', 'extract'],
     featured: true,
     acceptsFiles: ['video/*'],
+  },
+  {
+    id: 'local-recorder',
+    name: 'Screen & Voice Recorder',
+    category: 'media',
+    engine: 'media',
+    mode: 'recorder',
+    description: 'Record screen video or microphone voice memos locally to WebM with zero uploads.',
+    keywords: ['screen', 'recorder', 'voice', 'mic', 'capture', 'webm'],
+    featured: true,
+  },
+  {
+    id: 'subtitle-shifter',
+    name: 'SRT / WebVTT Subtitle Shifter',
+    category: 'media',
+    engine: 'media',
+    mode: 'subtitles',
+    description: 'Shift subtitle timestamps by ±ms and convert between .SRT and .VTT locally.',
+    keywords: ['srt', 'vtt', 'webvtt', 'subtitle', 'captions', 'shift'],
   },
 ];
 

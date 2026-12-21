@@ -39,6 +39,31 @@ export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
   const [rate, setRate] = useState(8.5);
   const [months, setMonths] = useState(24);
 
+  // Barcode (Code 39)
+  const [barcodeText, setBarcodeText] = useState('LOCALFORGE-2026');
+
+  // Pomodoro / Stopwatch Timer
+  const [timerSec, setTimerSec] = useState(25 * 60);
+  const [timerRunning, setTimerRunning] = useState(false);
+
+  // Date & Age Calculator
+  const [dateA, setDateA] = useState('2000-01-01');
+  const [dateB, setDateB] = useState(() => new Date().toISOString().slice(0, 10));
+
+  useEffect(() => {
+    if (mode !== 'timer' || !timerRunning) return;
+    const id = setInterval(() => {
+      setTimerSec((s) => {
+        if (s <= 1) {
+          setTimerRunning(false);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [mode, timerRunning]);
+
   useEffect(() => {
     if (mode === 'qr-gen') {
       QRCode.toDataURL(qrText || ' ', { width: 320, margin: 2, color: { dark: qrDark, light: qrLight } })
@@ -287,6 +312,132 @@ export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
           <div className="p-4 rounded-xl bg-emerald-500/10 text-emerald-300">
             <div className="text-[10px] uppercase">Total Payment</div>
             <div className="text-xl font-bold mt-1">{totalPay.toFixed(2)}</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'barcode') {
+    const CODE39: Record<string, string> = {
+      '0': 'nnnwwnwnn', '1': 'wnnwnnnnw', '2': 'nnwwnnnnw', '3': 'wnwwnnnnn', '4': 'nnnwwnnnw',
+      '5': 'wnnwwnnnn', '6': 'nnwwwnnnn', '7': 'nnnwnnwnw', '8': 'wnnwnnwnn', '9': 'nnwwnnwnn',
+      A: 'wnnnnwnnw', B: 'nnwnnwnnw', C: 'wnwnnwnnn', D: 'nnnnwwnnw', E: 'wnnnwwnnn',
+      F: 'nnwnwwnnn', G: 'nnnnnwwnw', H: 'wnnnnwwnn', I: 'nnwnnwwnn', J: 'nnnnwwwnn',
+      K: 'wnnnnnnww', L: 'nnwnnnnww', M: 'wnwnnnnwn', N: 'nnnnwnnww', O: 'wnnnwnnwn',
+      P: 'nnwnwnnwn', Q: 'nnnnnnwww', R: 'wnnnnnwwn', S: 'nnwnnnwwn', T: 'nnnnwnwwn',
+      U: 'wwnnnnnnw', V: 'nwwnnnnnw', W: 'wwwnnnnnn', X: 'nwnnwnnnw', Y: 'wwnnwnnnn',
+      Z: 'nwwnwnnnn', '-': 'nwnnnnwnw', '.': 'wwnnnnwnn', ' ': 'nwwnnnwnn', '*': 'nwnnwnwnn',
+    };
+    const encoded = `*${barcodeText.toUpperCase().replace(/[^0-9A-Z.\- ]/g, '')}*`;
+    const bars: { x: number; w: number }[] = [];
+    let x = 16;
+    for (const ch of encoded) {
+      const pat = CODE39[ch] || CODE39[' '];
+      for (let i = 0; i < pat.length; i++) {
+        const w = pat[i] === 'w' ? 4 : 2;
+        if (i % 2 === 0) bars.push({ x, w });
+        x += w;
+      }
+      x += 2;
+    }
+    const totalW = x + 16;
+    const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="110" viewBox="0 0 ${totalW} 110"><rect width="100%" height="100%" fill="#ffffff"/>${bars.map((b) => `<rect x="${b.x}" y="12" width="${b.w}" height="70" fill="#0b0c10"/>`).join('')}<text x="${totalW / 2}" y="100" text-anchor="middle" font-family="monospace" font-size="14" fill="#0b0c10">${barcodeText.toUpperCase()}</text></svg>`;
+    return (
+      <div className="glass-card rounded-2xl p-6 space-y-4">
+        <input
+          value={barcodeText}
+          onChange={(e) => setBarcodeText(e.target.value)}
+          placeholder="Enter letters, numbers, or hyphens..."
+          className="w-full px-4 py-3 rounded-xl recessed-input font-mono text-sm uppercase"
+        />
+        <div className="bg-white rounded-2xl p-4 overflow-x-auto flex justify-center">
+          <img src={`data:image/svg+xml;utf8,${encodeURIComponent(svgStr)}`} alt="Code 39 Barcode" />
+        </div>
+        <a
+          href={`data:image/svg+xml;utf8,${encodeURIComponent(svgStr)}`}
+          download={`barcode-${barcodeText || 'code'}.svg`}
+          className="btn-prism inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs"
+        >
+          <Download className="w-4 h-4" /> Download Vector Barcode (SVG)
+        </a>
+      </div>
+    );
+  }
+
+  if (mode === 'timer') {
+    const mm = String(Math.floor(timerSec / 60)).padStart(2, '0');
+    const ss = String(timerSec % 60).padStart(2, '0');
+    return (
+      <div className="glass-card rounded-2xl p-8 text-center space-y-6 max-w-lg mx-auto">
+        <div className="flex justify-center gap-2">
+          {[
+            ['Focus 25m', 25 * 60],
+            ['Short 5m', 5 * 60],
+            ['Long 15m', 15 * 60],
+          ].map(([label, secs]) => (
+            <button
+              key={label as string}
+              onClick={() => {
+                setTimerRunning(false);
+                setTimerSec(secs as number);
+              }}
+              className="px-3 py-1.5 rounded-full surface-chip text-xs font-medium cursor-pointer"
+            >
+              {label as string}
+            </button>
+          ))}
+        </div>
+        <div className="font-mono text-6xl font-bold tracking-wider">{mm}:{ss}</div>
+        <div className="flex justify-center gap-3">
+          <button onClick={() => setTimerRunning((r) => !r)} className="btn-prism px-6 py-2.5 rounded-full text-sm cursor-pointer">
+            {timerRunning ? 'Pause' : 'Start Timer'}
+          </button>
+          <button
+            onClick={() => {
+              setTimerRunning(false);
+              setTimerSec(25 * 60);
+            }}
+            className="px-5 py-2.5 rounded-full surface-chip text-sm font-medium cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (mode === 'date-calc') {
+    const d1 = new Date(dateA);
+    const d2 = new Date(dateB);
+    const diffMs = Math.abs(d2.getTime() - d1.getTime());
+    const days = Math.floor(diffMs / 86400000);
+    const years = (days / 365.25).toFixed(2);
+    const weeks = (days / 7).toFixed(1);
+    return (
+      <div className="glass-card rounded-2xl p-6 space-y-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="text-xs text-muted">Start / Birth Date</label>
+            <input type="date" value={dateA} onChange={(e) => setDateA(e.target.value)} className="w-full mt-1 px-3.5 py-2.5 rounded-xl recessed-input font-mono text-sm" />
+          </div>
+          <div>
+            <label className="text-xs text-muted">End / Target Date</label>
+            <input type="date" value={dateB} onChange={(e) => setDateB(e.target.value)} className="w-full mt-1 px-3.5 py-2.5 rounded-xl recessed-input font-mono text-sm" />
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-3 font-mono">
+          <div className="p-4 rounded-xl surface-chip">
+            <div className="text-[10px] uppercase text-muted">Total Days</div>
+            <div className="text-xl font-bold text-indigo-400 mt-1">{isNaN(days) ? '—' : days.toLocaleString()}</div>
+          </div>
+          <div className="p-4 rounded-xl surface-chip">
+            <div className="text-[10px] uppercase text-muted">Weeks</div>
+            <div className="text-xl font-bold mt-1">{isNaN(days) ? '—' : weeks}</div>
+          </div>
+          <div className="p-4 rounded-xl surface-chip">
+            <div className="text-[10px] uppercase text-muted">Years / Age</div>
+            <div className="text-xl font-bold text-emerald-400 mt-1">{isNaN(days) ? '—' : years}</div>
           </div>
         </div>
       </div>

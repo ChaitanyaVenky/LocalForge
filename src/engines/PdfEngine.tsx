@@ -33,6 +33,8 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
   const [renderedImages, setRenderedImages] = useState<string[]>([]);
   const [meta, setMeta] = useState({ title: '', author: '', subject: '', pages: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
+  const sigCanvasRef = useRef<HTMLCanvasElement>(null);
+  const drawingRef = useRef(false);
 
   useEffect(() => {
     if (initialPayload?.files?.length) {
@@ -173,6 +175,19 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
         }
         downloadBytes(await pdf.save(), 'localforge-images.pdf');
         setStatus(`Created PDF from ${files.length} image(s).`);
+      } else if (mode === 'pdf-sign') {
+        const sigCanvas = sigCanvasRef.current;
+        if (!sigCanvas) throw new Error('Draw your signature first.');
+        const sigDataUrl = sigCanvas.toDataURL('image/png');
+        const sigBytes = await fetch(sigDataUrl).then((r) => r.arrayBuffer());
+        const doc = await PDFDocument.load(await files[0].arrayBuffer());
+        const sigImg = await doc.embedPng(sigBytes);
+        const pages = doc.getPages();
+        const lastPage = pages[pages.length - 1];
+        const { width } = lastPage.getSize();
+        lastPage.drawImage(sigImg, { x: width - 210, y: 42, width: 170, height: 68 });
+        downloadBytes(await doc.save(), 'localforge-signed.pdf');
+        setStatus('Stamped handwritten signature onto final page locally.');
       } else if (mode === 'pdf-to-text') {
         const pdf = await pdfjsLib.getDocument({ data: await files[0].arrayBuffer() }).promise;
         let full = '';
@@ -330,6 +345,53 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
                   className="w-full px-3 py-2 rounded-xl recessed-input text-sm"
                   placeholder="Watermark text"
                 />
+              )}
+
+              {mode === 'pdf-sign' && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs text-muted">
+                    <span>Draw your signature below (stamps bottom-right of last page)</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const c = sigCanvasRef.current;
+                        c?.getContext('2d')?.clearRect(0, 0, c.width, c.height);
+                      }}
+                      className="text-indigo-400 hover:underline cursor-pointer"
+                    >
+                      Clear Pad
+                    </button>
+                  </div>
+                  <canvas
+                    ref={sigCanvasRef}
+                    width={420}
+                    height={150}
+                    onPointerDown={(e) => {
+                      drawingRef.current = true;
+                      const c = sigCanvasRef.current;
+                      if (!c) return;
+                      const r = c.getBoundingClientRect();
+                      const ctx = c.getContext('2d')!;
+                      ctx.strokeStyle = '#0f172a';
+                      ctx.lineWidth = 3;
+                      ctx.lineCap = 'round';
+                      ctx.beginPath();
+                      ctx.moveTo(((e.clientX - r.left) / r.width) * c.width, ((e.clientY - r.top) / r.height) * c.height);
+                    }}
+                    onPointerMove={(e) => {
+                      if (!drawingRef.current || !sigCanvasRef.current) return;
+                      const c = sigCanvasRef.current;
+                      const r = c.getBoundingClientRect();
+                      const ctx = c.getContext('2d')!;
+                      ctx.lineTo(((e.clientX - r.left) / r.width) * c.width, ((e.clientY - r.top) / r.height) * c.height);
+                      ctx.stroke();
+                    }}
+                    onPointerUp={() => {
+                      drawingRef.current = false;
+                    }}
+                    className="w-full max-w-md h-36 rounded-xl bg-white border border-white/20 touch-none cursor-crosshair"
+                  />
+                </div>
               )}
 
               {mode === 'metadata' && (
