@@ -12,6 +12,9 @@ import {
   Terminal,
   FileText,
   Image as ImageIcon,
+  Monitor,
+  Smartphone,
+  Download,
 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { TOOLS, TOOL_MAP } from '../data/tools';
@@ -531,6 +534,43 @@ export function Dashboard({
               </div>
             );
           })}
+        </div>
+      </section>
+      {/* Download Native Apps Section (Windows EXE & Android APK) */}
+      <section className="liquid-glass rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-indigo-500/15 blur-3xl pointer-events-none" />
+        <div className="space-y-2 relative max-w-xl">
+          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+            <Download className="w-3.5 h-3.5" />
+            <span>Native Offline Apps · Free &amp; Open</span>
+          </div>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-tight">
+            Take PrismKit offline on Windows &amp; Android
+          </h2>
+          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+            Install the native Windows desktop app (with built-in network firewall) or Android APK to run all {TOOLS.length} tools anywhere with zero internet.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 relative shrink-0 w-full lg:w-auto">
+          <a
+            href="https://github.com/ChaitanyaVenky/LocalForge/releases/download/v2.2.0/PrismKit-Setup-2.2.0.exe"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-prism flex-1 sm:flex-none px-5 py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2.5"
+          >
+            <Monitor className="w-4 h-4 shrink-0" />
+            <span>Download Windows (.exe)</span>
+          </a>
+          <a
+            href="https://github.com/ChaitanyaVenky/LocalForge/releases/download/v2.2.0/PrismKit-v2.2.0-Android.apk"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 sm:flex-none px-5 py-3 rounded-2xl surface-chip hover:border-emerald-400/50 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2.5 transition-colors"
+          >
+            <Smartphone className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>Download Android (.apk)</span>
+          </a>
         </div>
       </section>
     </div>
