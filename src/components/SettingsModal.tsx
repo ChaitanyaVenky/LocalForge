@@ -47,7 +47,7 @@ export function SettingsModal({
             100% Local Execution Verified
           </div>
           <p className="text-xs text-muted leading-relaxed">
-            LocalForge requires zero API keys, zero accounts, and zero external servers. All PDF, Image,
+            PrismKit requires zero API keys, zero accounts, and zero external servers. All PDF, Image,
             Audio, Video, Data, and AES-256 Crypto operations execute directly in your device&apos;s local memory.
           </p>
         </div>

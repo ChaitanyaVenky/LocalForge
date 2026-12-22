@@ -218,7 +218,7 @@ export default function App() {
             </div>
             <div className="font-display font-bold text-2xl">Drop anywhere to launch</div>
             <p className="text-sm text-muted">
-              LocalForge will auto-detect your file and open the right offline studio instantly.
+              PrismKit will auto-detect your file and open the right offline studio instantly.
             </p>
           </div>
         </div>

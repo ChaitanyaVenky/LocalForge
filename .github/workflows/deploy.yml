@@ -1,4 +1,4 @@
-name: Deploy LocalForge to GitHub Pages
+name: Deploy PrismKit to GitHub Pages
 
 on:
   push:

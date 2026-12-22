@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">LocalForge</string>
-    <string name="title_activity_main">LocalForge</string>
+    <string name="app_name">PrismKit</string>
+    <string name="title_activity_main">PrismKit</string>
     <string name="package_name">app.localforge.toolkit</string>
-    <string name="custom_url_scheme">app.localforge.toolkit</string>
+    <string name="custom_url_scheme">app.prismkit.studio</string>
 </resources>

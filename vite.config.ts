@@ -11,20 +11,32 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['favicon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'LocalForge — Local Utility Suite',
-        short_name: 'LocalForge',
-        description: 'Privacy-first, 100% offline local utility suite for Web, Windows, and Android.',
+        name: 'PrismKit — Spatial Local Utility Studio',
+        short_name: 'PrismKit',
+        description: 'Privacy-first, 100% offline spatial utility studio with 83 local tools for Web, Windows, and Android.',
         theme_color: '#050507',
         background_color: '#050507',
         display: 'standalone',
         icons: [
           {
+            src: 'icon-192.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+          {
+            src: 'icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+          {
             src: 'favicon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
         ],
       },

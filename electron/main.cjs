@@ -21,7 +21,8 @@ function createWindow() {
     minWidth: 400,
     minHeight: 640,
     backgroundColor: '#050507',
-    title: 'LocalForge — 100% Local Utility Suite',
+    title: 'PrismKit — Everything Local. Zero Cloud.',
+    icon: path.join(__dirname, '..', 'build', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),

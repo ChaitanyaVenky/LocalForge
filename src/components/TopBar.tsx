@@ -31,10 +31,10 @@ export function TopBar({
           onClick={onGoHome}
           className="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded-full hover:opacity-90 transition-opacity cursor-pointer shrink-0"
         >
-          <span className="w-8 h-8 rounded-full btn-prism flex items-center justify-center shrink-0">
-            <Sparkles className="w-4 h-4 text-white" />
+          <span className="w-8 h-8 rounded-full overflow-hidden ring-1 ring-white/15 flex items-center justify-center shrink-0">
+            <img src="./favicon.svg" alt="PrismKit" className="w-8 h-8 object-cover" />
           </span>
-          <span className="font-display font-bold text-[15px] tracking-tight">LocalForge</span>
+          <span className="font-display font-bold text-[15px] tracking-tight">PrismKit</span>
         </button>
 
         {/* Center Segmented Nav (Desktop) */}

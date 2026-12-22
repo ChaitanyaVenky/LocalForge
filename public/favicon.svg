@@ -1,13 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
   <defs>
-    <linearGradient id="lf-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#818CF8"/>
-      <stop offset="0.52" stop-color="#10D9A0"/>
-      <stop offset="1" stop-color="#FF6B57"/>
+    <radialGradient id="bg-glow-1" cx="25%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#7C6CF6" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow-2" cx="82%" cy="80%" r="60%">
+      <stop offset="0%" stop-color="#10D9A0" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-glow-3" cx="80%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#FF6B57" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg-base" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12131E"/>
+      <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
+    <linearGradient id="ring-stroke" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A5B4FC" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#10D9A0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF6B57" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="prism-left" x1="256" y1="86" x2="106" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B5FD" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#7C6CF6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#312E81" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="prism-right" x1="256" y1="86" x2="406" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5EEAD4" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#10D9A0" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.48"/>
+    </linearGradient>
+    <linearGradient id="prism-bottom" x1="106" y1="394" x2="406" y2="394" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#FF6B57" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#10D9A0" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="prism-edge" x1="106" y1="86" x2="406" y2="396" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#A5B4FC" stop-opacity="0.88"/>
+      <stop offset="75%" stop-color="#34D399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="core-spark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#E0E7FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7C6CF6" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="18" fill="#07070B"/>
-  <rect x="2" y="2" width="60" height="60" rx="16" stroke="url(#lf-grad)" stroke-opacity="0.5" stroke-width="2"/>
-  <path d="M32 13L49 23V41L32 51L15 41V23L32 13Z" stroke="url(#lf-grad)" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="32" cy="32" r="5" fill="#FFFFFF"/>
+
+  <!-- Rounded Squircle Base -->
+  <rect width="512" height="512" rx="116" fill="url(#bg-base)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg-glow-1)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg-glow-2)"/>
+  <rect width="512" height="512" rx="116" fill="url(#bg-glow-3)"/>
+  <rect x="7" y="7" width="498" height="498" rx="110" stroke="url(#ring-stroke)" stroke-width="4"/>
+
+  <!-- Subtle Refraction Beam -->
+  <path d="M84 268 L228 242 L286 242 L434 214" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+  <path d="M280 250 L438 256" stroke="#10D9A0" stroke-opacity="0.32" stroke-width="8" stroke-linecap="round"/>
+  <path d="M276 260 L432 296" stroke="#FF6B57" stroke-opacity="0.3" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- 3D Liquid Glass Prism Facets -->
+  <polygon points="256,88 108,390 256,318" fill="url(#prism-left)"/>
+  <polygon points="256,88 404,390 256,318" fill="url(#prism-right)"/>
+  <polygon points="108,390 404,390 256,318" fill="url(#prism-bottom)"/>
+
+  <!-- Crisp Specular Glass Edges -->
+  <polygon points="256,88 404,390 108,390" stroke="url(#prism-edge)" stroke-width="9" stroke-linejoin="round" fill="none"/>
+  <line x1="256" y1="88" x2="256" y2="318" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="6" stroke-linecap="round"/>
+  <line x1="108" y1="390" x2="256" y2="318" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="5" stroke-linecap="round"/>
+  <line x1="404" y1="390" x2="256" y2="318" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Inner Luminous Core -->
+  <circle cx="256" cy="256" r="56" fill="url(#core-spark)"/>
+  <circle cx="256" cy="256" r="14" fill="#FFFFFF"/>
 </svg>

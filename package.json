@@ -1,8 +1,8 @@
 {
-  "name": "localforge",
-  "version": "2.0.0",
+  "name": "prismkit",
+  "version": "2.1.0",
   "private": true,
-  "description": "LocalForge — Privacy-first, 100% offline local utility suite for Web, Windows, and Android. Zero uploads, zero API keys, zero tracking.",
+  "description": "PrismKit — Privacy-first, 100% offline spatial utility studio with 83 local tools for Web, Windows, and Android. Zero uploads, zero API keys.",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -15,16 +15,19 @@
     "cap:android": "npm run build && npx cap sync android && npx cap open android"
   },
   "build": {
-    "appId": "app.localforge.toolkit",
-    "productName": "LocalForge",
+    "appId": "app.prismkit.studio",
+    "productName": "PrismKit",
     "directories": {
-      "output": "dist-electron"
+      "output": "dist-electron",
+      "buildResources": "build"
     },
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "build/icon.png"
     ],
     "win": {
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -33,7 +36,7 @@
           ]
         }
       ],
-      "artifactName": "LocalForge-Setup-${version}.exe"
+      "artifactName": "PrismKit-Setup-${version}.exe"
     },
     "nsis": {
       "oneClick": true,
@@ -41,7 +44,9 @@
       "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "LocalForge"
+      "shortcutName": "PrismKit",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
     }
   },
   "dependencies": {
