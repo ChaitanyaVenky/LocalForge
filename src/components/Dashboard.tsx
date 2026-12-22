@@ -133,7 +133,7 @@ export function Dashboard({
     : [];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 md:pt-14 pb-32 md:pb-20 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 md:pt-12 pb-32 md:pb-20 space-y-10 md:space-y-12">
       <input
         ref={fileRef}
         type="file"
@@ -149,9 +149,9 @@ export function Dashboard({
           <span>{TOOLS.length} Offline Tools · Zero Uploads · Zero API Keys</span>
         </div>
 
-        <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-[1.04]">
+        <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl tracking-tight leading-[1.08]">
           Everything local.{' '}
-          <span className="font-editorial italic font-normal bg-gradient-to-r from-indigo-400 via-emerald-300 to-rose-300 bg-clip-text text-transparent pr-1">
+          <span className="font-editorial italic font-normal whitespace-nowrap bg-gradient-to-r from-indigo-400 via-emerald-300 to-rose-300 bg-clip-text text-transparent pr-1">
             Zero cloud.
           </span>
         </h1>
@@ -259,30 +259,30 @@ export function Dashboard({
 
           {/* Integrated Action Dock Strip */}
           <div
-            className="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-1 px-2 border-t"
+            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 mt-1 px-1.5 sm:px-2 border-t"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 w-full sm:w-auto">
               <button
                 onClick={() => fileRef.current?.click()}
-                className="btn-prism px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 cursor-pointer"
+                className="btn-prism px-2.5 sm:px-3.5 py-2 sm:py-1.5 rounded-full text-xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Upload className="w-3.5 h-3.5" />
-                <span>Drop or Pick File</span>
+                <Upload className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">Pick File</span>
               </button>
               <button
                 onClick={() => onSelectTool(TOOL_MAP['qr-scanner'])}
-                className="px-3 py-1.5 rounded-full surface-chip hover:border-indigo-400/50 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full surface-chip hover:border-indigo-400/50 text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <QrCode className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Scan QR</span>
+                <QrCode className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span className="truncate">Scan QR</span>
               </button>
               <button
                 onClick={handlePaste}
-                className="px-3 py-1.5 rounded-full surface-chip hover:border-indigo-400/50 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                className="px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-full surface-chip hover:border-indigo-400/50 text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Clipboard className="w-3.5 h-3.5 text-rose-400" />
-                <span>Paste</span>
+                <Clipboard className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                <span className="truncate">Paste</span>
               </button>
             </div>
             <span className="hidden sm:inline font-mono text-[11px] text-muted pr-1">

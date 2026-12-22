@@ -14,6 +14,21 @@ import '@fontsource/fira-code/500.css';
 import './index.css';
 import App from './App';
 
+// Inside native Capacitor Android or Electron Desktop, assets are already bundled locally.
+// Unregister any old PWA Service Workers and clear stale caches so app updates render immediately.
+const isNativeShell =
+  window.location.protocol === 'file:' ||
+  Boolean((window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.());
+
+if (isNativeShell && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then((regs) => {
+    regs.forEach((r) => r.unregister());
+  });
+  if ('caches' in window) {
+    caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+  }
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

@@ -18,8 +18,8 @@ export function MobileBottomDock({
   onOpenSettings,
 }: MobileBottomDockProps) {
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-safe pt-2 pointer-events-none">
-      <nav className="max-w-sm mx-auto liquid-glass rounded-full p-1.5 grid grid-cols-5 gap-1 pointer-events-auto">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pb-safe pt-6 pointer-events-none bg-gradient-to-t from-[var(--bg-canvas)] via-[var(--bg-canvas)]/80 to-transparent">
+      <nav className="max-w-sm mx-auto mobile-dock-glass rounded-full p-1.5 grid grid-cols-5 gap-1 pointer-events-auto">
         <DockBtn
           icon={<Compass className="w-5 h-5" />}
           label="Explore"

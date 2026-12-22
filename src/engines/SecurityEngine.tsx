@@ -78,7 +78,7 @@ export function SecurityEngine({ mode }: SecurityEngineProps) {
   const [totpRem, setTotpRem] = useState(30);
 
   // Hash state
-  const [hashInput, setHashInput] = useState('LocalForge — Zero Upload Privacy');
+  const [hashInput, setHashInput] = useState('PrismKit — Zero Upload Privacy');
   const [hashes, setHashes] = useState<Record<string, string>>({});
 
   // Password gen state

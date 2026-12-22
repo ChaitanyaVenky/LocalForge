@@ -1,6 +1,6 @@
 {
   "name": "prismkit",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "description": "PrismKit — Privacy-first, 100% offline spatial utility studio with 83 local tools for Web, Windows, and Android. Zero uploads, zero API keys.",
   "type": "module",

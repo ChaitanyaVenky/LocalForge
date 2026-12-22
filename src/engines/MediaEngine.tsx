@@ -66,7 +66,7 @@ export function MediaEngine({ mode, initialPayload }: MediaEngineProps) {
 
   // Subtitle shifter state
   const [srtText, setSrtText] = useState(
-    '1\n00:00:01,000 --> 00:00:04,500\nLocalForge runs 100% offline.\n\n2\n00:00:05,000 --> 00:00:08,250\nShift subtitle timing or convert SRT to WebVTT.',
+    '1\n00:00:01,000 --> 00:00:04,500\nPrismKit runs 100% offline.\n\n2\n00:00:05,000 --> 00:00:08,250\nShift subtitle timing or convert SRT to WebVTT.',
   );
   const [shiftMs, setShiftMs] = useState(500);
   const [subFormat, setSubFormat] = useState<'srt' | 'vtt'>('srt');
@@ -137,7 +137,7 @@ export function MediaEngine({ mode, initialPayload }: MediaEngineProps) {
       const wav = encodeWav(out);
       const a = document.createElement('a');
       a.href = URL.createObjectURL(wav);
-      a.download = `localforge-${file.name.replace(/\.[^.]+$/, '')}.wav`;
+      a.download = `prismkit-${file.name.replace(/\.[^.]+$/, '')}.wav`;
       a.click();
       setStatus(`Exported processed WAV (${(wav.size / 1024).toFixed(1)} KB) locally.`);
       ctx.close();
@@ -183,7 +183,7 @@ export function MediaEngine({ mode, initialPayload }: MediaEngineProps) {
             ) : (
               <audio controls src={recUrl} className="w-full" />
             )}
-            <a href={recUrl} download={`localforge-${recKind}.webm`} className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:underline">
+            <a href={recUrl} download={`prismkit-${recKind}.webm`} className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:underline">
               <Download className="w-3.5 h-3.5" /> Download Recording (.webm)
             </a>
           </div>
@@ -211,7 +211,7 @@ export function MediaEngine({ mode, initialPayload }: MediaEngineProps) {
             onClick={() => {
               const a = document.createElement('a');
               a.href = URL.createObjectURL(new Blob([output], { type: 'text/plain' }));
-              a.download = `localforge-shifted.${subFormat}`;
+              a.download = `prismkit-shifted.${subFormat}`;
               a.click();
             }}
             className="btn-prism px-4 py-1.5 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer"
@@ -272,7 +272,7 @@ export function MediaEngine({ mode, initialPayload }: MediaEngineProps) {
           {capturedFrame && (
             <div className="space-y-2">
               <img src={capturedFrame} alt="Captured frame" className="max-h-72 rounded-xl border border-white/10" />
-              <a href={capturedFrame} download="localforge-frame.png" className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:underline">
+              <a href={capturedFrame} download="prismkit-frame.png" className="inline-flex items-center gap-1.5 text-xs text-indigo-400 hover:underline">
                 <Download className="w-3.5 h-3.5" /> Download Frame PNG
               </a>
             </div>

@@ -24,7 +24,7 @@ export function TopBar({
   onSelectRecent,
 }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-30 w-full px-4 pt-3.5 pb-2 pointer-events-none">
+    <header className="sticky top-0 z-30 w-full px-4 pt-safe pb-2 pointer-events-none">
       <div className="max-w-5xl mx-auto liquid-glass rounded-full px-3 sm:px-4 h-14 flex items-center justify-between gap-2 pointer-events-auto">
         {/* Brand */}
         <button

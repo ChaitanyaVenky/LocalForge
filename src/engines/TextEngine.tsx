@@ -8,7 +8,7 @@ interface TextEngineProps {
   initialPayload?: DroppedPayload | null;
 }
 
-const SAMPLE_MD = `# LocalForge Markdown Studio
+const SAMPLE_MD = `# PrismKit Markdown Studio
 
 Write **Markdown** with a live, *sanitized* HTML preview — 100% offline.
 
@@ -32,8 +32,8 @@ export function TextEngine({ mode, initialPayload }: TextEngineProps) {
     mode === 'markdown'
       ? SAMPLE_MD
       : mode === 'extract'
-        ? 'Reach us at hello@localforge.app or https://github.com/localforge #offline @builder 2026'
-        : 'LocalForge runs every tool locally on Windows, Android, and Web.',
+        ? 'Reach us at hello@prismkit.app or https://github.com/prismkit #offline @builder 2026'
+        : 'PrismKit runs every tool locally on Windows, Android, and Web.',
   );
 
   useEffect(() => {
@@ -130,7 +130,7 @@ export function TextEngine({ mode, initialPayload }: TextEngineProps) {
 
   if (mode === 'lorem') {
     const block =
-      'LocalForge crafts private, instant local utilities directly on your hardware without cloud uploads or latency. Every byte stays encrypted and isolated inside your device memory.';
+      'PrismKit crafts private, instant local utilities directly on your hardware without cloud uploads or latency. Every byte stays encrypted and isolated inside your device memory.';
     return (
       <div className="glass-card rounded-2xl p-5 space-y-4">
         <div className="flex gap-2">

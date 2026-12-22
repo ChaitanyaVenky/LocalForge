@@ -37,7 +37,7 @@ export function DesignEngine({ mode }: DesignEngineProps) {
   const [rootPx, setRootPx] = useState(16);
   const [minFont, setMinFont] = useState(16);
   const [maxFont, setMaxFont] = useState(36);
-  const [ogTitle, setOgTitle] = useState('LocalForge — Everything Local.');
+  const [ogTitle, setOgTitle] = useState('PrismKit — Everything Local.');
   const [ogSub, setOgSub] = useState('83+ offline privacy-first tools for Web, Windows & Android.');
   const [ogBadge, setOgBadge] = useState('100% OFFLINE · ZERO CLOUD');
   const [svgCode, setSvgCode] = useState(
@@ -212,7 +212,7 @@ export function DesignEngine({ mode }: DesignEngineProps) {
       ctx.fillText(ogSub.slice(0, 64), 110, 355);
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = 'localforge-og-1200x630.png';
+      a.download = 'prismkit-og-1200x630.png';
       a.click();
     };
     return (
@@ -253,7 +253,7 @@ export function DesignEngine({ mode }: DesignEngineProps) {
       c.getContext('2d')!.drawImage(img, 0, 0, 512, 512);
       const a = document.createElement('a');
       a.href = c.toDataURL('image/png');
-      a.download = 'localforge-svg.png';
+      a.download = 'prismkit-svg.png';
       a.click();
       URL.revokeObjectURL(url);
     };

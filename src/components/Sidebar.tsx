@@ -51,7 +51,7 @@ export function Sidebar({
           {!collapsed && (
             <div className="min-w-0">
               <div className="font-display font-extrabold text-[16px] tracking-tight truncate">
-                LocalForge
+                PrismKit
               </div>
               <div className="flex items-center gap-1.5 font-mono text-[10px] text-teal-400 tracking-wider uppercase">
                 <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />

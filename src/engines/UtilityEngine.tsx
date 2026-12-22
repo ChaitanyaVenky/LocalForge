@@ -11,7 +11,7 @@ interface UtilityEngineProps {
 
 export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
   // QR Gen
-  const [qrText, setQrText] = useState('https://localforge.app');
+  const [qrText, setQrText] = useState('https://prismkit.app');
   const [qrUrl, setQrUrl] = useState('');
   const [qrDark, setQrDark] = useState('#090b10');
   const [qrLight, setQrLight] = useState('#ffffff');
@@ -31,7 +31,7 @@ export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
 
   // Invoice
   const [client, setClient] = useState('Acme Studio');
-  const [items, setItems] = useState([{ desc: 'LocalForge Custom Setup', qty: 1, price: 450 }]);
+  const [items, setItems] = useState([{ desc: 'PrismKit Custom Setup', qty: 1, price: 450 }]);
   const [taxPct, setTaxPct] = useState(10);
 
   // Finance
@@ -40,7 +40,7 @@ export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
   const [months, setMonths] = useState(24);
 
   // Barcode (Code 39)
-  const [barcodeText, setBarcodeText] = useState('LOCALFORGE-2026');
+  const [barcodeText, setBarcodeText] = useState('PRISMKIT-2026');
 
   // Pomodoro / Stopwatch Timer
   const [timerSec, setTimerSec] = useState(25 * 60);
@@ -146,7 +146,7 @@ export function UtilityEngine({ mode, initialPayload }: UtilityEngineProps) {
             <label className="flex items-center gap-2">Background <input type="color" value={qrLight} onChange={(e) => setQrLight(e.target.value)} /></label>
           </div>
           {qrUrl && (
-            <a href={qrUrl} download="localforge-qr.png" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs">
+            <a href={qrUrl} download="prismkit-qr.png" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400 text-slate-950 font-semibold text-xs">
               <Download className="w-4 h-4" /> Download PNG
             </a>
           )}

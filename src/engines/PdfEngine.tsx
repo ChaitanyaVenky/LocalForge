@@ -27,8 +27,8 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
   const [rangeStr, setRangeStr] = useState('1-2');
   const [rotateDeg, setRotateDeg] = useState(90);
   const [reverseOrder, setReverseOrder] = useState(false);
-  const [watermark, setWatermark] = useState('CONFIDENTIAL — LOCALFORGE');
-  const [plainText, setPlainText] = useState('LocalForge\n\nThis PDF was generated 100% locally on your device with zero uploads.');
+  const [watermark, setWatermark] = useState('CONFIDENTIAL — PRISMKIT');
+  const [plainText, setPlainText] = useState('PrismKit\n\nThis PDF was generated 100% locally on your device with zero uploads.');
   const [extractedText, setExtractedText] = useState('');
   const [renderedImages, setRenderedImages] = useState<string[]>([]);
   const [meta, setMeta] = useState({ title: '', author: '', subject: '', pages: 0 });
@@ -76,7 +76,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
           page.drawText(line.slice(0, 95), { x: 48, y, size: 11, font, color: rgb(0.1, 0.1, 0.12) });
           y -= 18;
         }
-        downloadBytes(await pdf.save(), 'localforge-text.pdf');
+        downloadBytes(await pdf.save(), 'prismkit-text.pdf');
         setStatus('Generated PDF locally.');
         return;
       }
@@ -93,7 +93,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
           const pages = await merged.copyPages(doc, doc.getPageIndices());
           pages.forEach((p) => merged.addPage(p));
         }
-        downloadBytes(await merged.save(), 'localforge-merged.pdf');
+        downloadBytes(await merged.save(), 'prismkit-merged.pdf');
         setStatus(`Merged ${files.length} PDFs (${merged.getPageCount()} total pages).`);
       } else if (mode === 'split') {
         const src = await PDFDocument.load(await files[0].arrayBuffer());
@@ -102,7 +102,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
         const out = await PDFDocument.create();
         const pages = await out.copyPages(src, indices);
         pages.forEach((p) => out.addPage(p));
-        downloadBytes(await out.save(), 'localforge-extracted.pdf');
+        downloadBytes(await out.save(), 'prismkit-extracted.pdf');
         setStatus(`Extracted ${indices.length} page(s).`);
       } else if (mode === 'rotate') {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -112,9 +112,9 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
           const rev = await PDFDocument.create();
           const copied = await rev.copyPages(doc, doc.getPageIndices().reverse());
           copied.forEach((p) => rev.addPage(p));
-          downloadBytes(await rev.save(), 'localforge-rotated-reversed.pdf');
+          downloadBytes(await rev.save(), 'prismkit-rotated-reversed.pdf');
         } else {
-          downloadBytes(await doc.save(), 'localforge-rotated.pdf');
+          downloadBytes(await doc.save(), 'prismkit-rotated.pdf');
         }
         setStatus('Updated PDF page orientation locally.');
       } else if (mode === 'watermark') {
@@ -132,7 +132,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
             rotate: degrees(35),
           });
         }
-        downloadBytes(await doc.save(), 'localforge-watermarked.pdf');
+        downloadBytes(await doc.save(), 'prismkit-watermarked.pdf');
         setStatus('Added diagonal watermark to all pages.');
       } else if (mode === 'page-numbers') {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
@@ -148,12 +148,12 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
             color: rgb(0.35, 0.35, 0.4),
           });
         });
-        downloadBytes(await doc.save(), 'localforge-numbered.pdf');
+        downloadBytes(await doc.save(), 'prismkit-numbered.pdf');
         setStatus(`Added page numbers to ${total} pages.`);
       } else if (mode === 'compress') {
         const doc = await PDFDocument.load(await files[0].arrayBuffer());
         const bytes = await doc.save({ useObjectStreams: true });
-        downloadBytes(bytes, 'localforge-optimized.pdf');
+        downloadBytes(bytes, 'prismkit-optimized.pdf');
         const saved = Math.max(0, files[0].size - bytes.byteLength);
         setStatus(`Optimized PDF (${(bytes.byteLength / 1024).toFixed(1)} KB, saved ${(saved / 1024).toFixed(1)} KB).`);
       } else if (mode === 'metadata') {
@@ -161,9 +161,9 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
         doc.setTitle(meta.title);
         doc.setAuthor(meta.author);
         doc.setSubject(meta.subject);
-        doc.setProducer('LocalForge');
-        doc.setCreator('LocalForge');
-        downloadBytes(await doc.save(), 'localforge-metadata.pdf');
+        doc.setProducer('PrismKit');
+        doc.setCreator('PrismKit');
+        downloadBytes(await doc.save(), 'prismkit-metadata.pdf');
         setStatus('Saved updated PDF metadata locally.');
       } else if (mode === 'images-to-pdf') {
         const pdf = await PDFDocument.create();
@@ -173,7 +173,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
           const page = pdf.addPage([img.width, img.height]);
           page.drawImage(img, { x: 0, y: 0, width: img.width, height: img.height });
         }
-        downloadBytes(await pdf.save(), 'localforge-images.pdf');
+        downloadBytes(await pdf.save(), 'prismkit-images.pdf');
         setStatus(`Created PDF from ${files.length} image(s).`);
       } else if (mode === 'pdf-sign') {
         const sigCanvas = sigCanvasRef.current;
@@ -186,7 +186,7 @@ export function PdfEngine({ mode, initialPayload }: PdfEngineProps) {
         const lastPage = pages[pages.length - 1];
         const { width } = lastPage.getSize();
         lastPage.drawImage(sigImg, { x: width - 210, y: 42, width: 170, height: 68 });
-        downloadBytes(await doc.save(), 'localforge-signed.pdf');
+        downloadBytes(await doc.save(), 'prismkit-signed.pdf');
         setStatus('Stamped handwritten signature onto final page locally.');
       } else if (mode === 'pdf-to-text') {
         const pdf = await pdfjsLib.getDocument({ data: await files[0].arrayBuffer() }).promise;

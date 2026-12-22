@@ -16,7 +16,7 @@ function detectMagic(bytes: Uint8Array): string {
   if (hex.startsWith('50 4B 03 04')) return 'ZIP / Office Archive';
   if (hex.startsWith('47 49 46 38')) return 'GIF Image';
   if (hex.startsWith('52 49 46 46')) return 'RIFF (WebP / WAV / AVI)';
-  if (hex.startsWith('4C 46 52 47')) return 'LocalForge Encrypted (.lfenc)';
+  if (hex.startsWith('4C 46 52 47')) return 'PrismKit Encrypted (.lfenc)';
   return 'Binary / Plain Text';
 }
 
@@ -65,7 +65,7 @@ export function FileEngine({ mode, initialPayload }: FileEngineProps) {
     const blob = await zip.generateAsync({ type: 'blob' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'localforge-archive.zip';
+    a.download = 'prismkit-archive.zip';
     a.click();
   };
 
