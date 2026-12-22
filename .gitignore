@@ -7,3 +7,6 @@ android/.gradle
 *.log
 .env
 .env.local
+.vercel
+
+.vercel

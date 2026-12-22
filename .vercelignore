@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-electron
+android
+electron
+build
+.git
+*.exe
+*.apk
+*.log
